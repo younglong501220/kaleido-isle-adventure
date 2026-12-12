@@ -1,5 +1,5 @@
 /**
- * Web Audio API Procedural Synthesizer for Disney Illusion Island
+ * Web Audio API Procedural Synthesizer for Kaleido Isle Adventure
  * No external audio files needed - pure algorithmic chimes, swings and cartoon effects
  */
 
@@ -42,7 +42,7 @@ class SoundEngine {
 
   // --- Sound Effects ---
 
-  public playJump(charId: 'mickey' | 'minnie' | 'donald' | 'goofy') {
+  public playJump(charId: 'kit' | 'luna' | 'rollo' | 'hopp') {
     if (this.isMuted) return;
     this.initContext();
     if (!this.ctx) return;
@@ -54,7 +54,7 @@ class SoundEngine {
     osc.connect(gain);
     gain.connect(this.ctx.destination);
 
-    if (charId === 'mickey') {
+    if (charId === 'kit') {
       // Light bouncy tone
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(260, now);
@@ -63,7 +63,7 @@ class SoundEngine {
       gain.gain.linearRampToValueAtTime(0.01, now + 0.16);
       osc.start(now);
       osc.stop(now + 0.16);
-    } else if (charId === 'minnie') {
+    } else if (charId === 'luna') {
       // Sweet bell-like jump
       osc.type = 'sine';
       osc.frequency.setValueAtTime(340, now);
@@ -72,7 +72,7 @@ class SoundEngine {
       gain.gain.linearRampToValueAtTime(0.01, now + 0.18);
       osc.start(now);
       osc.stop(now + 0.18);
-    } else if (charId === 'donald') {
+    } else if (charId === 'rollo') {
       // Plucky slightly edgy quack-jump
       osc.type = 'sawtooth';
       osc.frequency.setValueAtTime(220, now);
@@ -82,7 +82,7 @@ class SoundEngine {
       osc.start(now);
       osc.stop(now + 0.14);
     } else {
-      // Goofy goofy boing!
+      // Hopp boing!
       osc.type = 'sine';
       osc.frequency.setValueAtTime(180, now);
       osc.frequency.exponentialRampToValueAtTime(520, now + 0.22);
@@ -277,7 +277,7 @@ class SoundEngine {
     if (!this.ctx) return;
 
     const now = this.ctx.currentTime;
-    // Sweet Disney warm chord
+    // Sweet warm chord
     [523.25, 659.25, 880, 1046.5].forEach((freq, idx) => {
       const osc = this.ctx!.createOscillator();
       const gain = this.ctx!.createGain();

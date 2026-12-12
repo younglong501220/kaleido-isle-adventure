@@ -17,7 +17,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
   if (!isOpen) return null;
 
   // 找出遊玩最久的 MVP 角色
-  let mvpChar: CharacterId = 'mickey';
+  let mvpChar: CharacterId = 'kit';
   let maxTime = -1;
   (Object.keys(stats.characterPlayTime) as CharacterId[]).forEach(id => {
     if (stats.characterPlayTime[id] > maxTime) {
@@ -43,10 +43,10 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
         </div>
 
         <h2 className="text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-pink-300 to-purple-300 mt-4 font-['Fredoka',sans-serif]">
-          莫諾斯島的危機解除了！
+          萬華島的危機解除了！
         </h2>
         <p className="text-xs md:text-sm text-purple-200/90 mt-1 max-w-md mx-auto">
-          米奇、米妮、唐老鴨與高飛成功將三本魔法書帶回大聖殿，莫諾斯島再次重現燦爛光輝！
+          小楓、露娜、洛洛與蹦蹦成功將三本魔法書帶回大聖殿，萬華島再次重現燦爛光輝！
         </p>
 
         {/* 本次冒險 MVP */}
@@ -123,7 +123,7 @@ export const VictoryModal: React.FC<VictoryModalProps> = ({
           className="w-full py-3 px-6 rounded-2xl bg-gradient-to-r from-amber-400 via-pink-500 to-purple-600 hover:from-amber-300 hover:to-purple-500 text-slate-950 font-extrabold text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-[0_0_20px_rgba(236,72,153,0.5)] transition-all cursor-pointer"
         >
           <RotateCcw className="w-5 h-5 text-slate-950" />
-          <span>再次探索莫諾斯島 (Play Again)</span>
+          <span>再次探索萬華島 (Play Again)</span>
         </button>
       </div>
     </div>

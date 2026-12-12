@@ -1,4 +1,4 @@
-export type CharacterId = 'mickey' | 'minnie' | 'donald' | 'goofy';
+export type CharacterId = 'kit' | 'luna' | 'rollo' | 'hopp';
 
 export interface CharacterConfig {
   id: CharacterId;

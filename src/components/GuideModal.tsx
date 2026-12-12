@@ -26,10 +26,10 @@ export const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose }) => {
           <span className="text-3xl">🏝️</span>
           <div>
             <h2 className="text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-pink-400 to-purple-300 font-['Fredoka',sans-serif]">
-              莫諾斯島探險手冊 · 操作與角色秘笈
+              萬華島探險手冊 · 操作與角色秘笈
             </h2>
             <p className="text-xs text-purple-300/80">
-              Disney Illusion Island 幻影島冒險指引
+              Kaleido Isle Adventure 探險指引
             </p>
           </div>
         </div>
@@ -41,9 +41,9 @@ export const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose }) => {
             <span>冒險目標：尋回三本失落的知識魔法書</span>
           </div>
           <p className="text-xs text-slate-300 leading-relaxed">
-            神祕的莫諾斯島（Monoth）正面臨前所未有的危機！三本守護島嶼平衡的古代典籍被竊取並隱匿在各個區域：
-            帕沃尼亞花園的<b>《知識之書》</b>、吉茲莫城深處的<b>《工藝之書》</b>以及星象穹頂的<b>《星象之書》</b>。
-            米奇與好友們必須齊心協力，善用各自的專屬動作解鎖全島，最終前往大聖殿解開封印！
+            神祕的萬華島（Kaleido Isle）正面臨前所未有的危機！三本守護島嶼平衡的古代典籍被竊取並隱匿在各個區域：
+            翠苔花園的<b>《知識之書》</b>、齒輪鎮城深處的<b>《工藝之書》</b>以及星象穹頂的<b>《星象之書》</b>。
+            小楓與夥伴們必須齊心協力，善用各自的專屬動作解鎖全島，最終前往大聖殿解開封印！
           </p>
         </div>
 
@@ -116,7 +116,7 @@ export const GuideModal: React.FC<GuideModalProps> = ({ isOpen, onClose }) => {
           onClick={onClose}
           className="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm transition-colors cursor-pointer"
         >
-          出發！開始探險莫諾斯島
+          出發！開始探險萬華島
         </button>
       </div>
     </div>

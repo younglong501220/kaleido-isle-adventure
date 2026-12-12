@@ -53,10 +53,10 @@ export const HUD: React.FC<HUDProps> = ({
           <span className="text-2xl drop-shadow-[0_2px_8px_rgba(239,68,68,0.5)]">✨</span>
           <div>
             <h1 className="font-extrabold text-base md:text-lg tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-pink-400 to-purple-300 font-['Fredoka',sans-serif]">
-              迪士尼 幻影島
+              萬華島奇遇記
             </h1>
             <p className="text-[11px] text-purple-300/80 hidden sm:block">
-              莫諾斯島冒險 · Illusion Island
+              萬華島冒險 · Kaleido Isle
             </p>
           </div>
         </div>

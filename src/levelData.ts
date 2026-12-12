@@ -1,12 +1,12 @@
 import { CharacterConfig, CharacterId, Checkpoint, Glim, Mushroom, Platform, SecretArea, Tome } from './types';
 
 export const CHARACTERS: Record<CharacterId, CharacterConfig> = {
-  mickey: {
-    id: 'mickey',
-    name: 'Mickey Mouse',
-    nameZh: '米奇',
-    title: '探險小隊領袖',
-    avatarIcon: '🐭',
+  kit: {
+    id: 'kit',
+    name: 'Kit the Fox',
+    nameZh: '小楓',
+    title: '狐狸探險隊長',
+    avatarIcon: '🦊',
     color: '#ef4444',
     accentColor: '#fbbf24',
     earColor: '#18181b',
@@ -17,49 +17,49 @@ export const CHARACTERS: Record<CharacterId, CharacterConfig> = {
     speed: 5.6,
     weight: 0.52
   },
-  minnie: {
-    id: 'minnie',
-    name: 'Minnie Mouse',
-    nameZh: '米妮',
-    title: '浪漫優雅滑翔家',
-    avatarIcon: '🎀',
+  luna: {
+    id: 'luna',
+    name: 'Luna the Moon Bunny',
+    nameZh: '露娜',
+    title: '月光葉傘滑翔家',
+    avatarIcon: '🐰',
     color: '#ec4899',
     accentColor: '#f472b6',
     earColor: '#18181b',
-    skillName: '洋傘滑翔 (Parasol Glide)',
-    skillDesc: '空中撐開粉色洋傘緩緩滑翔，輕鬆跨越超遠坑洞與荊棘地形。',
+    skillName: '葉傘滑翔 (Leaf Glide)',
+    skillDesc: '空中撐開大葉子傘緩緩滑翔，輕鬆跨越超遠坑洞與荊棘地形。',
     skillKeyHint: '空中按住 [W / Space / ↑]',
     jumpPower: -11.5,
     speed: 5.4,
     weight: 0.46
   },
-  donald: {
-    id: 'donald',
-    name: 'Donald Duck',
-    nameZh: '唐老鴨',
-    title: '脾氣火爆衝鋒手',
-    avatarIcon: '🦆',
+  rollo: {
+    id: 'rollo',
+    name: 'Rollo the Rhino',
+    nameZh: '洛洛',
+    title: '橫衝直撞小犀牛',
+    avatarIcon: '🦏',
     color: '#0284c7',
     accentColor: '#f59e0b',
     earColor: '#f8fafc',
-    skillName: '羽毛衝刺 (Feather Dash)',
-    skillDesc: '憤怒向前方直線高速噴射衝刺，突破長距離並穿越障礙！',
+    skillName: '犀角衝刺 (Horn Charge)',
+    skillDesc: '低頭向前方直線高速噴射衝刺，突破長距離並穿越障礙！',
     skillKeyHint: '按 [J / Shift / 技能鈕]',
     jumpPower: -11.4,
     speed: 5.8,
     weight: 0.54
   },
-  goofy: {
-    id: 'goofy',
-    name: 'Goofy',
-    nameZh: '高飛',
-    title: '長腿奇蹟彈跳王',
-    avatarIcon: '🐕',
+  hopp: {
+    id: 'hopp',
+    name: 'Hopp the Tree Frog',
+    nameZh: '蹦蹦',
+    title: '長腿樹蛙彈跳王',
+    avatarIcon: '🐸',
     color: '#16a34a',
     accentColor: '#ea580c',
     earColor: '#18181b',
     skillName: '超級高跳 (Super Spring Jump)',
-    skillDesc: '利用修長的大長腿蓄力彈射，跳躍高度達到一般角色的 1.4 倍！',
+    skillDesc: '利用樹蛙的彈簧長腿蓄力彈射，跳躍高度達到一般角色的 1.4 倍！',
     skillKeyHint: '普通跳躍即為超級彈力跳',
     jumpPower: -14.8,
     speed: 5.0,
@@ -75,12 +75,12 @@ export const LEVEL_BOUNDS = {
 // 平台地圖資料
 export const INITIAL_PLATFORMS: Platform[] = [
   // 底部基礎地面
-  { x: 0, y: 720, w: 1200, h: 180, type: 'ground', label: '帕沃尼亞林地' },
-  { x: 1250, y: 740, w: 1050, h: 160, type: 'cog', label: '吉茲莫齒輪底層' },
+  { x: 0, y: 720, w: 1200, h: 180, type: 'ground', label: '翠苔林地' },
+  { x: 1250, y: 740, w: 1050, h: 160, type: 'cog', label: '齒輪鎮齒輪底層' },
   { x: 2360, y: 720, w: 900, h: 180, type: 'crystal', label: '星象天文台群島' },
-  { x: 3300, y: 700, w: 500, h: 200, type: 'stone', label: '莫諾斯神廟聖壇' },
+  { x: 3300, y: 700, w: 500, h: 200, type: 'stone', label: '萬華神廟聖壇' },
 
-  // --- Zone 1: Pavonia (帕沃尼亞花園 x: 0 ~ 1200) ---
+  // --- Zone 1: Mossvale (翠苔花園 x: 0 ~ 1200) ---
   { x: 180, y: 620, w: 130, h: 24, type: 'wood' },
   { x: 360, y: 530, w: 150, h: 24, type: 'wood' },
   { x: 220, y: 430, w: 140, h: 24, type: 'wood' },
@@ -92,13 +92,13 @@ export const INITIAL_PLATFORMS: Platform[] = [
   { x: 880, y: 570, w: 170, h: 24, type: 'wood' },
   { x: 1080, y: 470, w: 140, h: 24, type: 'wood' },
 
-  // 移動平台 1 (Pavonia 往 Gizmopolis)
+  // 移動平台 1 (Mossvale 往 Cogtown)
   {
     x: 1100, y: 620, w: 130, h: 22, type: 'wood',
     moving: { axis: 'x', distance: 130, speed: 1.2, initialX: 1100, initialY: 620 }
   },
 
-  // --- Zone 2: Gizmopolis (吉茲莫城遺跡 x: 1200 ~ 2300) ---
+  // --- Zone 2: Cogtown (齒輪鎮城遺跡 x: 1200 ~ 2300) ---
   // 蹬牆跳高塔結構
   { x: 1340, y: 400, w: 30, h: 320, type: 'cog' }, // 左高牆
   { x: 1480, y: 400, w: 30, h: 320, type: 'cog' }, // 右高牆 (蹬牆跳通道)
@@ -117,12 +117,12 @@ export const INITIAL_PLATFORMS: Platform[] = [
   { x: 2150, y: 450, w: 140, h: 24, type: 'cog' },
   { x: 2050, y: 600, w: 150, h: 24, type: 'cog' },
 
-  // --- Zone 3: Astrono (星象天文台高地 x: 2300 ~ 3300) ---
+  // --- Zone 3: Starloft (星象天文台高地 x: 2300 ~ 3300) ---
   { x: 2380, y: 610, w: 140, h: 24, type: 'cloud' },
   { x: 2570, y: 520, w: 150, h: 24, type: 'crystal' },
   { x: 2450, y: 410, w: 130, h: 24, type: 'cloud' },
   { x: 2650, y: 320, w: 160, h: 24, type: 'crystal' },
-  // 移動平台 3 (Astrono 星雲滑行板)
+  // 移動平台 3 (Starloft 星雲滑行板)
   {
     x: 2840, y: 250, w: 140, h: 22, type: 'crystal',
     moving: { axis: 'x', distance: 160, speed: 1.6, initialX: 2840, initialY: 250 }
@@ -133,7 +133,7 @@ export const INITIAL_PLATFORMS: Platform[] = [
   { x: 3000, y: 540, w: 150, h: 24, type: 'cloud' },
   { x: 3200, y: 600, w: 120, h: 24, type: 'crystal' },
 
-  // --- Zone 4: Great Temple of Monoth (莫諾斯大聖殿 x: 3300 ~ 3800) ---
+  // --- Zone 4: Great Kaleido Temple (萬華大聖殿 x: 3300 ~ 3800) ---
   { x: 3360, y: 620, w: 100, h: 24, type: 'stone' },
   { x: 3500, y: 540, w: 260, h: 30, type: 'stone', label: '神廟終點台' }
 ];
@@ -152,8 +152,8 @@ export const INITIAL_TOMES: Tome[] = [
   {
     id: 1,
     name: 'Tome of Knowledge',
-    titleZh: '帕沃尼亞·知識之書',
-    zone: '帕沃尼亞花園高台',
+    titleZh: '翠苔·知識之書',
+    zone: '翠苔花園高台',
     x: 710,
     y: 195,
     w: 38,
@@ -165,8 +165,8 @@ export const INITIAL_TOMES: Tome[] = [
   {
     id: 2,
     name: 'Tome of Engineering',
-    titleZh: '吉茲莫·工藝之書',
-    zone: '吉茲莫齒輪殿堂',
+    titleZh: '齒輪鎮·工藝之書',
+    zone: '齒輪鎮齒輪殿堂',
     x: 2125,
     y: 175,
     w: 38,
@@ -177,7 +177,7 @@ export const INITIAL_TOMES: Tome[] = [
   },
   {
     id: 3,
-    name: 'Tome of Astrono',
+    name: 'Tome of Stars',
     titleZh: '天文·星象之書',
     zone: '星象星河穹頂',
     x: 3165,
@@ -192,8 +192,8 @@ export const INITIAL_TOMES: Tome[] = [
 
 // 信標存檔點
 export const INITIAL_CHECKPOINTS: Checkpoint[] = [
-  { id: 1, x: 90, y: 660, w: 32, h: 60, name: '帕沃尼亞入口', activated: true },
-  { id: 2, x: 1280, y: 680, w: 32, h: 60, name: '吉茲莫大門前哨', activated: false },
+  { id: 1, x: 90, y: 660, w: 32, h: 60, name: '翠苔入口', activated: true },
+  { id: 2, x: 1280, y: 680, w: 32, h: 60, name: '齒輪鎮大門前哨', activated: false },
   { id: 3, x: 2380, y: 660, w: 32, h: 60, name: '星象天文台階', activated: false },
   { id: 4, x: 3340, y: 640, w: 32, h: 60, name: '聖殿大祭壇階梯', activated: false }
 ];
@@ -209,8 +209,8 @@ export function generateInitialGlims(): Glim[] {
   const glims: Glim[] = [];
   let id = 1;
 
-  // 1. Pavonia 林間弧線
-  const pavoniaArcs = [
+  // 1. Mossvale 林間弧線
+  const mossArcs = [
     { x: 120, y: 660 }, { x: 150, y: 640 }, { x: 180, y: 600 },
     { x: 250, y: 570 }, { x: 290, y: 550 },
     { x: 420, y: 470 }, { x: 460, y: 440 }, { x: 500, y: 400 },
@@ -221,7 +221,7 @@ export function generateInitialGlims(): Glim[] {
     { x: 500, y: 600 }, { x: 505, y: 520 }, { x: 510, y: 440 }
   ];
 
-  pavoniaArcs.forEach(pt => {
+  mossArcs.forEach(pt => {
     glims.push({
       id: id++,
       x: pt.x,
@@ -233,8 +233,8 @@ export function generateInitialGlims(): Glim[] {
     });
   });
 
-  // 2. Gizmopolis 蹬牆通道 & 移動平台周圍
-  const gizmoPts = [
+  // 2. Cogtown 蹬牆通道 & 移動平台周圍
+  const cogPts = [
     { x: 1390, y: 620 }, { x: 1430, y: 560 }, { x: 1390, y: 500 }, { x: 1430, y: 440 }, { x: 1410, y: 340 },
     { x: 1620, y: 560 }, { x: 1670, y: 520 }, { x: 1720, y: 480 },
     { x: 1820, y: 480 }, { x: 1870, y: 440 }, { x: 1920, y: 400 },
@@ -244,7 +244,7 @@ export function generateInitialGlims(): Glim[] {
     { x: 1725, y: 620 }, { x: 1725, y: 540 }
   ];
 
-  gizmoPts.forEach(pt => {
+  cogPts.forEach(pt => {
     glims.push({
       id: id++,
       x: pt.x,
@@ -256,8 +256,8 @@ export function generateInitialGlims(): Glim[] {
     });
   });
 
-  // 3. Astrono 天文台星河高空
-  const astronoPts = [
+  // 3. Starloft 天文台星河高空
+  const starPts = [
     { x: 2420, y: 560 }, { x: 2460, y: 520 }, { x: 2500, y: 480 },
     { x: 2600, y: 460 }, { x: 2650, y: 420 }, { x: 2700, y: 380 },
     { x: 2780, y: 600 }, { x: 2785, y: 510 }, { x: 2790, y: 420 },
@@ -266,7 +266,7 @@ export function generateInitialGlims(): Glim[] {
     { x: 3260, y: 540 }, { x: 3300, y: 500 }
   ];
 
-  astronoPts.forEach(pt => {
+  starPts.forEach(pt => {
     glims.push({
       id: id++,
       x: pt.x,
@@ -297,7 +297,7 @@ export function generateInitialGlims(): Glim[] {
   return glims;
 }
 
-// 莫諾斯神廟終點門
+// 萬華神廟終點門
 export const TEMPLE_GATE = {
   x: 3540,
   y: 350,

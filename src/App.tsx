@@ -39,7 +39,7 @@ export default function App() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   // 遊戲狀態與角色
-  const [activeCharId, setActiveCharId] = useState<CharacterId>('mickey');
+  const [activeCharId, setActiveCharId] = useState<CharacterId>('kit');
   const [hearts, setHearts] = useState(3);
   const [maxHearts] = useState(3);
   const [tomes, setTomes] = useState<Tome[]>(() => JSON.parse(JSON.stringify(INITIAL_TOMES)));
@@ -60,10 +60,10 @@ export default function App() {
     skillsUsedCount: 0,
     hugsCount: 0,
     characterPlayTime: {
-      mickey: 0,
-      minnie: 0,
-      donald: 0,
-      goofy: 0
+      kit: 0,
+      luna: 0,
+      rollo: 0,
+      hopp: 0
     }
   });
 
@@ -78,7 +78,7 @@ export default function App() {
     facingRight: true,
     grounded: false,
     onWall: null,
-    charId: 'mickey',
+    charId: 'kit',
     canDoubleJump: true,
     isGliding: false,
     dashTimer: 0,
@@ -180,10 +180,10 @@ export default function App() {
     );
   }, [addParticles]);
 
-  // 觸發角色專屬技能 (Donald 衝刺等)
+  // 觸發角色專屬技能 (Rollo 衝刺等)
   const triggerSkill = useCallback(() => {
     const p = playerRef.current;
-    if (p.charId === 'donald' && p.dashTimer <= 0 && p.dashCooldown <= 0) {
+    if (p.charId === 'rollo' && p.dashTimer <= 0 && p.dashCooldown <= 0) {
       p.vx = p.facingRight ? 18 : -18;
       p.dashTimer = 16;
       p.dashCooldown = 35;
@@ -198,9 +198,9 @@ export default function App() {
         'feather',
         1.5
       );
-    } else if (p.charId === 'mickey' && p.canDoubleJump && !p.grounded) {
-      // 米奇二段跳
-      p.vy = CHARACTERS.mickey.jumpPower * 0.95;
+    } else if (p.charId === 'kit' && p.canDoubleJump && !p.grounded) {
+      // 小楓二段跳
+      p.vy = CHARACTERS.kit.jumpPower * 0.95;
       p.canDoubleJump = false;
       p.squashX = 0.8;
       p.squashY = 1.3;
@@ -253,7 +253,7 @@ export default function App() {
       facingRight: true,
       grounded: false,
       onWall: null,
-      charId: 'mickey',
+      charId: 'kit',
       canDoubleJump: true,
       isGliding: false,
       dashTimer: 0,
@@ -269,7 +269,7 @@ export default function App() {
       invulnerableTimer: 0
     };
     activeCheckpointPos.current = { x: 100, y: 650 };
-    setActiveCharId('mickey');
+    setActiveCharId('kit');
     setHearts(3);
     setIsVictoryOpen(false);
 
@@ -282,7 +282,7 @@ export default function App() {
       jumpsCount: 0,
       skillsUsedCount: 0,
       hugsCount: 0,
-      characterPlayTime: { mickey: 0, minnie: 0, donald: 0, goofy: 0 }
+      characterPlayTime: { kit: 0, luna: 0, rollo: 0, hopp: 0 }
     });
   }, []);
 
@@ -297,10 +297,10 @@ export default function App() {
       keysRef.current[e.code] = true;
 
       // 快速切換主角 1~4
-      if (e.code === 'Digit1') switchCharacter('mickey');
-      if (e.code === 'Digit2') switchCharacter('minnie');
-      if (e.code === 'Digit3') switchCharacter('donald');
-      if (e.code === 'Digit4') switchCharacter('goofy');
+      if (e.code === 'Digit1') switchCharacter('kit');
+      if (e.code === 'Digit2') switchCharacter('luna');
+      if (e.code === 'Digit3') switchCharacter('rollo');
+      if (e.code === 'Digit4') switchCharacter('hopp');
 
       // 特殊技能 J 或 Shift
       if (e.code === 'KeyJ' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') {
@@ -449,8 +449,8 @@ export default function App() {
           soundEngine.playWallJump();
           setStats(prev => ({ ...prev, jumpsCount: prev.jumpsCount + 1 }));
           addParticles(p.x + (p.facingRight ? 0 : p.w), p.y + p.h / 2, '#a855f7', 8, 'sparkle');
-        } else if (p.charId === 'mickey' && p.canDoubleJump && p.vy > -2) {
-          // 米奇二段跳
+        } else if (p.charId === 'kit' && p.canDoubleJump && p.vy > -2) {
+          // 小楓二段跳
           p.vy = charConfig.jumpPower * 0.95;
           p.canDoubleJump = false;
           p.squashX = 0.8;
@@ -461,8 +461,8 @@ export default function App() {
         }
       }
 
-      // 米妮洋傘滑翔 (Parasol Glide)
-      if (p.charId === 'minnie' && jumpPressed && p.vy > 0 && !p.grounded) {
+      // 露娜葉傘滑翔 (Leaf Glide)
+      if (p.charId === 'luna' && jumpPressed && p.vy > 0 && !p.grounded) {
         p.vy = 1.5;
         p.isGliding = true;
         if (Math.random() < 0.1) {
@@ -701,7 +701,7 @@ export default function App() {
       // 繪製粒子特效
       drawParticles(ctx, particlesRef.current);
 
-      // 繪製玩家角色 (米奇 / 米妮 / 唐老鴨 / 高飛)
+      // 繪製玩家角色 (小楓 / 露娜 / 洛洛 / 蹦蹦)
       drawPlayer(ctx, p);
 
       // 繪製隱藏藤蔓區 (覆蓋在最上層)

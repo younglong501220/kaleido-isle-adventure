@@ -13,7 +13,7 @@ export function drawBackground(
   // 1. 深邃夢幻漸層天空
   const skyGrad = ctx.createLinearGradient(0, 0, 0, viewH);
   skyGrad.addColorStop(0, '#100c26');   // 深紫夜空
-  skyGrad.addColorStop(0.4, '#2e1065'); // 莫諾斯神秘紫
+  skyGrad.addColorStop(0.4, '#2e1065'); // 萬華神秘紫
   skyGrad.addColorStop(0.75, '#4c1d95');// 奇幻紫晶
   skyGrad.addColorStop(1, '#0f172a');   // 地平線夜色
   ctx.fillStyle = skyGrad;
@@ -46,7 +46,7 @@ export function drawBackground(
     }
   }
 
-  // 莫諾斯巨大的雙月/星體
+  // 萬華巨大的雙月/星體
   const moonX = ((viewW * 0.78 - camX * 0.03) % viewW + viewW) % viewW;
   const moonGrad = ctx.createRadialGradient(moonX, 90, 10, moonX, 90, 65);
   moonGrad.addColorStop(0, '#fef08a');
@@ -68,14 +68,14 @@ export function drawBackground(
   ctx.translate(-camX * 0.15, -camY * 0.08);
   ctx.fillStyle = 'rgba(76, 29, 149, 0.45)';
 
-  // 帕沃尼亞遠景巨樹群
+  // 翠苔遠景巨樹群
   for (let i = 0; i < 6; i++) {
     const islandX = i * 650 + 100;
     ctx.beginPath();
     ctx.ellipse(islandX, 580, 240, 80, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    // 遠景莫諾斯圓形手繪樹冠
+    // 遠景萬華圓形手繪樹冠
     ctx.beginPath();
     ctx.arc(islandX - 80, 480, 60, 0, Math.PI * 2);
     ctx.arc(islandX + 40, 460, 80, 0, Math.PI * 2);
@@ -137,7 +137,7 @@ export function drawPlatforms(
     ctx.shadowOffsetY = 4;
 
     if (plat.type === 'ground' || plat.type === 'wood') {
-      // 帕沃尼亞花園苔蘚平台
+      // 翠苔花園苔蘚平台
       ctx.fillStyle = '#3b0764'; // 深紫黑土基底
       ctx.strokeStyle = '#9333ea';
       ctx.lineWidth = 3.5;
@@ -160,7 +160,7 @@ export function drawPlatforms(
         ctx.fill();
       }
     } else if (plat.type === 'cog') {
-      // 吉茲莫城工藝齒輪平台
+      // 齒輪鎮城工藝齒輪平台
       ctx.fillStyle = '#451a03'; // 深青銅古銅色
       ctx.strokeStyle = '#f59e0b';
       ctx.lineWidth = 3.5;
@@ -193,7 +193,7 @@ export function drawPlatforms(
       ctx.roundRect(plat.x + 4, plat.y + 2, plat.w - 8, 6, 3);
       ctx.fill();
     } else {
-      // 莫諾斯神廟聖殿基座
+      // 萬華神廟聖殿基座
       ctx.fillStyle = '#1e293b';
       ctx.strokeStyle = '#38bdf8';
       ctx.lineWidth = 4;
@@ -478,7 +478,7 @@ export function drawTempleGate(
     ctx.fillStyle = '#cbd5e1';
     ctx.font = 'bold 15px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(`莫諾斯失落封印`, gate.x + gate.w / 2, gate.y + 55);
+    ctx.fillText(`萬華失落封印`, gate.x + gate.w / 2, gate.y + 55);
     ctx.font = '13px sans-serif';
     ctx.fillStyle = '#94a3b8';
     ctx.fillText(`已收集魔法書: ${tomesCount} / 3`, gate.x + gate.w / 2, gate.y + 80);
@@ -584,7 +584,7 @@ export function drawParticles(
   });
 }
 
-// --- 手繪卡通角色繪製引擎 (迪士尼 幻影島 風格) ---
+// --- 手繪卡通角色繪製引擎 (萬華島奇遇記 風格) ---
 export function drawPlayer(
   ctx: CanvasRenderingContext2D,
   p: PlayerState
@@ -614,14 +614,14 @@ export function drawPlayer(
   ctx.fill();
 
   // 2. 角色渲染分發
-  if (p.charId === 'mickey') {
-    drawMickey(ctx, bounceY, legCycle, p);
-  } else if (p.charId === 'minnie') {
-    drawMinnie(ctx, bounceY, legCycle, p);
-  } else if (p.charId === 'donald') {
-    drawDonald(ctx, bounceY, legCycle, p);
-  } else if (p.charId === 'goofy') {
-    drawGoofy(ctx, bounceY, legCycle, p);
+  if (p.charId === 'kit') {
+    drawKit(ctx, bounceY, legCycle, p);
+  } else if (p.charId === 'luna') {
+    drawLuna(ctx, bounceY, legCycle, p);
+  } else if (p.charId === 'rollo') {
+    drawRollo(ctx, bounceY, legCycle, p);
+  } else if (p.charId === 'hopp') {
+    drawHopp(ctx, bounceY, legCycle, p);
   }
 
   // 蹬牆下滑煙塵特效
@@ -635,408 +635,240 @@ export function drawPlayer(
   ctx.restore();
 }
 
-// 繪製米奇 (Mickey)
-function drawMickey(
+// 繪製狐狸探險家 小楓 (Kit) — original
+function drawKit(
   ctx: CanvasRenderingContext2D,
   bounceY: number,
   legCycle: number,
-  p: PlayerState
+  _p: PlayerState
 ) {
   const rootY = -24 + bounceY;
-
-  // 黑色腿部
-  ctx.fillStyle = '#18181b';
-  ctx.fillRect(-10 + legCycle, -14 + bounceY, 6, 14);
-  ctx.fillRect(4 - legCycle, -14 + bounceY, 6, 14);
-
-  // 經典大黃鞋
-  ctx.fillStyle = '#facc15';
-  ctx.strokeStyle = '#18181b';
-  ctx.lineWidth = 3;
+  // Legs + boots
+  ctx.fillStyle = '#7c2d12';
+  ctx.fillRect(-9 + legCycle, -14 + bounceY, 6, 12);
+  ctx.fillRect(3 - legCycle, -14 + bounceY, 6, 12);
+  ctx.fillStyle = '#44403c';
   ctx.beginPath();
-  ctx.ellipse(-8 + legCycle, -2, 10, 6, 0, 0, Math.PI * 2);
+  ctx.ellipse(-6 + legCycle, -2, 7, 4, 0, 0, Math.PI * 2);
+  ctx.ellipse(6 - legCycle, -2, 7, 4, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.ellipse(8 - legCycle, -2, 10, 6, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // 紅色短褲 (經典米奇標誌)
-  ctx.fillStyle = '#ef4444';
-  ctx.beginPath();
-  ctx.roundRect(-14, rootY + 4, 28, 18, [8, 8, 4, 4]);
-  ctx.fill();
-  ctx.stroke();
-
-  // 兩個醒目黃色橢圓鈕扣
-  ctx.fillStyle = '#fef08a';
-  ctx.beginPath();
-  ctx.ellipse(-6, rootY + 12, 3, 5, 0, 0, Math.PI * 2);
-  ctx.ellipse(6, rootY + 12, 3, 5, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 黑色軀幹
-  ctx.fillStyle = '#18181b';
-  ctx.beginPath();
-  ctx.roundRect(-10, rootY - 10, 20, 16, 6);
-  ctx.fill();
-
-  // 手臂與白手套
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.arc(14, rootY + 4 + bounceY * 0.5, 6, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // 圓形黑頭部
-  ctx.fillStyle = '#18181b';
-  ctx.beginPath();
-  ctx.arc(0, rootY - 20, 16, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 兩顆大圓耳朵 (迪士尼經典專利輪廓)
-  ctx.beginPath();
-  ctx.arc(-14, rootY - 34, 9, 0, Math.PI * 2);
-  ctx.arc(14, rootY - 34, 9, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 臉部米白面具與派型大眼
-  ctx.fillStyle = '#fef3c7';
-  ctx.beginPath();
-  ctx.ellipse(3, rootY - 18, 9, 10, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 黑鼻子
-  ctx.fillStyle = '#18181b';
-  ctx.beginPath();
-  ctx.ellipse(10, rootY - 17, 4, 3, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 派型眼珠
-  ctx.fillStyle = '#18181b';
-  ctx.beginPath();
-  ctx.arc(3, rootY - 21, 2.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 歡樂微笑
-  ctx.strokeStyle = '#18181b';
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.arc(5, rootY - 14, 5, 0.1 * Math.PI, 0.8 * Math.PI);
-  ctx.stroke();
-}
-
-// 繪製米妮 (Minnie)
-function drawMinnie(
-  ctx: CanvasRenderingContext2D,
-  bounceY: number,
-  legCycle: number,
-  p: PlayerState
-) {
-  const rootY = -24 + bounceY;
-
-  // 洋傘滑翔模式：頭頂展開粉紅白條紋洋傘！
-  if (p.isGliding) {
-    ctx.save();
-    // 傘柄
-    ctx.strokeStyle = '#fef08a';
-    ctx.lineWidth = 3.5;
-    ctx.beginPath();
-    ctx.moveTo(2, rootY - 22);
-    ctx.lineTo(2, rootY - 54);
-    ctx.stroke();
-
-    // 傘面
-    ctx.fillStyle = '#f472b6';
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(2, rootY - 52, 32, Math.PI, 0);
-    ctx.fill();
-    ctx.stroke();
-
-    // 傘面波浪花邊
-    ctx.fillStyle = '#ffffff';
-    for (let x = -28; x <= 28; x += 14) {
-      ctx.beginPath();
-      ctx.arc(x + 2, rootY - 52, 6, 0, Math.PI);
-      ctx.fill();
-    }
-
-    // 風力滑翔流線
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(-35, rootY - 45);
-    ctx.lineTo(-45, rootY - 35);
-    ctx.moveTo(35, rootY - 45);
-    ctx.lineTo(45, rootY - 35);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  // 腿部與粉色高跟鞋
-  ctx.fillStyle = '#18181b';
-  ctx.fillRect(-10 + legCycle, -14 + bounceY, 5, 14);
-  ctx.fillRect(4 - legCycle, -14 + bounceY, 5, 14);
-
-  ctx.fillStyle = '#f43f5e';
-  ctx.strokeStyle = '#18181b';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.ellipse(-8 + legCycle, -2, 9, 6, 0, 0, Math.PI * 2);
-  ctx.ellipse(8 - legCycle, -2, 9, 6, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // 粉色波點洋裝 (米妮標誌)
-  ctx.fillStyle = '#ec4899';
-  ctx.beginPath();
-  ctx.moveTo(-16, rootY + 22);
-  ctx.lineTo(16, rootY + 22);
-  ctx.lineTo(12, rootY - 8);
-  ctx.lineTo(-12, rootY - 8);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-
-  // 洋裝白色波點
-  ctx.fillStyle = '#ffffff';
-  [-8, 0, 8].forEach(x => {
-    ctx.beginPath();
-    ctx.arc(x, rootY + 12, 2.5, 0, Math.PI * 2);
-    ctx.fill();
-  });
-
-  // 頭部
-  ctx.fillStyle = '#18181b';
-  ctx.beginPath();
-  ctx.arc(0, rootY - 20, 16, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 兩隻耳朵
-  ctx.beginPath();
-  ctx.arc(-14, rootY - 34, 9, 0, Math.PI * 2);
-  ctx.arc(14, rootY - 34, 9, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 米妮經典超大粉紅蝴蝶結！
-  ctx.fillStyle = '#f43f5e';
-  ctx.strokeStyle = '#18181b';
-  ctx.lineWidth = 2.5;
-  // 蝴蝶結左翼
-  ctx.beginPath();
-  ctx.moveTo(0, rootY - 34);
-  ctx.lineTo(-14, rootY - 44);
-  ctx.lineTo(-14, rootY - 26);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-  // 蝴蝶結右翼
-  ctx.beginPath();
-  ctx.moveTo(0, rootY - 34);
-  ctx.lineTo(14, rootY - 44);
-  ctx.lineTo(14, rootY - 26);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-  // 蝴蝶結中心結
-  ctx.beginPath();
-  ctx.arc(0, rootY - 34, 4.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 臉部面具與長睫毛
-  ctx.fillStyle = '#fef3c7';
-  ctx.beginPath();
-  ctx.ellipse(3, rootY - 18, 9, 10, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  ctx.fillStyle = '#18181b';
-  ctx.beginPath();
-  ctx.ellipse(10, rootY - 17, 3.5, 2.5, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 睫毛眼睛
-  ctx.beginPath();
-  ctx.arc(3, rootY - 21, 2.5, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.strokeStyle = '#18181b';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(3, rootY - 24);
-  ctx.lineTo(1, rootY - 28);
-  ctx.moveTo(5, rootY - 23);
-  ctx.lineTo(6, rootY - 27);
-  ctx.stroke();
-}
-
-// 繪製唐老鴨 (Donald)
-function drawDonald(
-  ctx: CanvasRenderingContext2D,
-  bounceY: number,
-  legCycle: number,
-  p: PlayerState
-) {
-  const rootY = -24 + bounceY;
-
-  // 衝刺時憤怒速度線與前傾姿態
-  if (p.dashTimer > 0) {
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(-35, rootY - 10);
-    ctx.lineTo(-15, rootY - 10);
-    ctx.moveTo(-45, rootY - 25);
-    ctx.lineTo(-20, rootY - 25);
-    ctx.stroke();
-  }
-
-  // 橘色大鴨蹼腳掌
-  ctx.fillStyle = '#f97316';
-  ctx.strokeStyle = '#18181b';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.ellipse(-8 + legCycle, -2, 11, 5, 0, 0, Math.PI * 2);
-  ctx.ellipse(9 - legCycle, -2, 11, 5, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // 白色鴨羽身軀
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.roundRect(-14, rootY + 4, 28, 16, 8);
-  ctx.fill();
-  ctx.stroke();
-
-  // 經典藍色水手服
-  ctx.fillStyle = '#0284c7';
-  ctx.beginPath();
-  ctx.roundRect(-12, rootY - 10, 24, 18, [8, 8, 2, 2]);
-  ctx.fill();
-  ctx.stroke();
-
-  // 紅色大領結
-  ctx.fillStyle = '#ef4444';
-  ctx.beginPath();
-  ctx.arc(6, rootY - 2, 4.5, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 白色圓頭
-  ctx.fillStyle = '#ffffff';
-  ctx.beginPath();
-  ctx.arc(0, rootY - 22, 15, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // 唐老鴨招牌藍色水手帽 + 黑色緞帶飄揚
-  ctx.fillStyle = '#0284c7';
-  ctx.beginPath();
-  ctx.roundRect(-6, rootY - 40, 14, 8, 3);
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = '#18181b';
-  ctx.beginPath();
-  ctx.moveTo(-4, rootY - 34);
-  ctx.lineTo(-16, rootY - 30);
-  ctx.lineTo(-4, rootY - 31);
-  ctx.fill();
-
-  // 鮮橘黃大鴨嘴！
-  ctx.fillStyle = '#f59e0b';
-  ctx.strokeStyle = '#18181b';
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.ellipse(9, rootY - 19, 13, 6, 0.1, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // 唐老鴨傲嬌憤怒/堅定大眼睛
-  ctx.fillStyle = '#18181b';
-  ctx.beginPath();
-  ctx.ellipse(1, rootY - 25, 2.5, 4, 0, 0, Math.PI * 2);
-  ctx.fill();
-}
-
-// 繪製高飛 (Goofy)
-function drawGoofy(
-  ctx: CanvasRenderingContext2D,
-  bounceY: number,
-  legCycle: number,
-  p: PlayerState
-) {
-  const rootY = -28 + bounceY;
-
-  // 修長大長腿與褐色皮鞋
-  ctx.fillStyle = '#1e3a8a'; // 藍色長褲
-  ctx.fillRect(-11 + legCycle * 1.2, -18 + bounceY, 6, 18);
-  ctx.fillRect(5 - legCycle * 1.2, -18 + bounceY, 6, 18);
-
-  // 巨大的修長鞋子
-  ctx.fillStyle = '#78350f';
-  ctx.strokeStyle = '#18181b';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.ellipse(-8 + legCycle * 1.2, -2, 14, 6, 0, 0, Math.PI * 2);
-  ctx.ellipse(9 - legCycle * 1.2, -2, 14, 6, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
-  // 橘色高領上衣 + 黑色背心
+  // Bushy tail
   ctx.fillStyle = '#ea580c';
   ctx.beginPath();
-  ctx.roundRect(-11, rootY - 8, 22, 22, 6);
+  ctx.ellipse(-16, rootY + 4, 10, 6, -0.6, 0, Math.PI * 2);
   ctx.fill();
+  ctx.fillStyle = '#fff7ed';
+  ctx.beginPath();
+  ctx.ellipse(-23, rootY - 1, 4, 3, -0.6, 0, Math.PI * 2);
+  ctx.fill();
+  // Explorer vest body
+  ctx.fillStyle = '#ea580c';
+  ctx.beginPath();
+  ctx.ellipse(0, rootY + 4, 11, 13, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#65a30d';
+  ctx.fillRect(-11, rootY - 2, 22, 10);
+  ctx.fillStyle = '#facc15';
+  ctx.fillRect(-2, rootY - 2, 4, 10);
+  // Head
+  ctx.fillStyle = '#ea580c';
+  ctx.beginPath();
+  ctx.moveTo(-12, rootY - 20);
+  ctx.quadraticCurveTo(0, rootY - 34, 12, rootY - 20);
+  ctx.quadraticCurveTo(16, rootY - 10, 4, rootY - 6);
+  ctx.lineTo(-4, rootY - 6);
+  ctx.quadraticCurveTo(-14, rootY - 10, -12, rootY - 20);
+  ctx.fill();
+  // Pointed ears
+  ctx.beginPath();
+  ctx.moveTo(-11, rootY - 22); ctx.lineTo(-9, rootY - 38); ctx.lineTo(-2, rootY - 28); ctx.closePath();
+  ctx.moveTo(11, rootY - 22); ctx.lineTo(9, rootY - 38); ctx.lineTo(2, rootY - 28); ctx.closePath();
+  ctx.fill();
+  // Muzzle + eyes + nose
+  ctx.fillStyle = '#fff7ed';
+  ctx.beginPath();
+  ctx.ellipse(7, rootY - 12, 7, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#1c1917';
+  ctx.beginPath();
+  ctx.arc(3, rootY - 20, 2, 0, Math.PI * 2);
+  ctx.arc(14, rootY - 13, 2, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// 繪製月兔 露娜 (Luna) — original, glides with a leaf umbrella
+function drawLuna(
+  ctx: CanvasRenderingContext2D,
+  bounceY: number,
+  legCycle: number,
+  p: PlayerState
+) {
+  const rootY = -24 + bounceY;
+  // Feet
+  ctx.fillStyle = '#e5e7eb';
+  ctx.beginPath();
+  ctx.ellipse(-6 + legCycle, -3, 7, 4, 0, 0, Math.PI * 2);
+  ctx.ellipse(6 - legCycle, -3, 7, 4, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Body (lavender cape)
+  ctx.fillStyle = '#a78bfa';
+  ctx.beginPath();
+  ctx.moveTo(-10, rootY - 4);
+  ctx.lineTo(10, rootY - 4);
+  ctx.lineTo(14, rootY + 18);
+  ctx.lineTo(-14, rootY + 18);
+  ctx.closePath();
+  ctx.fill();
+  // Head
+  ctx.fillStyle = '#f8fafc';
+  ctx.beginPath();
+  ctx.arc(0, rootY - 14, 11, 0, Math.PI * 2);
+  ctx.fill();
+  // Long ears
+  ctx.beginPath();
+  ctx.ellipse(-5, rootY - 34, 4, 12, -0.15, 0, Math.PI * 2);
+  ctx.ellipse(5, rootY - 34, 4, 12, 0.15, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#c4b5fd';
+  ctx.beginPath();
+  ctx.ellipse(-5, rootY - 33, 2, 8, -0.15, 0, Math.PI * 2);
+  ctx.ellipse(5, rootY - 33, 2, 8, 0.15, 0, Math.PI * 2);
+  ctx.fill();
+  // Face
+  ctx.fillStyle = '#1c1917';
+  ctx.beginPath();
+  ctx.arc(5, rootY - 15, 2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#f9a8d4';
+  ctx.beginPath();
+  ctx.arc(9, rootY - 10, 2.5, 0, Math.PI * 2);
+  ctx.fill();
+  // Leaf umbrella when gliding
+  if (p.isGliding) {
+    ctx.strokeStyle = '#15803d';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, rootY - 6);
+    ctx.lineTo(0, rootY - 56);
+    ctx.stroke();
+    ctx.fillStyle = '#22c55e';
+    ctx.beginPath();
+    ctx.ellipse(0, rootY - 58, 26, 10, 0, Math.PI, 0);
+    ctx.fill();
+    ctx.strokeStyle = '#166534';
+    ctx.beginPath();
+    ctx.moveTo(-24, rootY - 58);
+    ctx.lineTo(24, rootY - 58);
+    ctx.stroke();
+  }
+}
+
+// 繪製小犀牛 洛洛 (Rollo) — original, charges forward
+function drawRollo(
+  ctx: CanvasRenderingContext2D,
+  bounceY: number,
+  legCycle: number,
+  _p: PlayerState
+) {
+  const rootY = -20 + bounceY;
+  // Stubby legs
+  ctx.fillStyle = '#64748b';
+  ctx.fillRect(-10 + legCycle * 0.6, -12 + bounceY, 7, 12);
+  ctx.fillRect(4 - legCycle * 0.6, -12 + bounceY, 7, 12);
+  // Round body
+  ctx.fillStyle = '#94a3b8';
+  ctx.beginPath();
+  ctx.ellipse(-2, rootY + 2, 15, 12, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Red scarf
+  ctx.fillStyle = '#dc2626';
+  ctx.fillRect(4, rootY - 8, 6, 14);
+  // Head
+  ctx.fillStyle = '#94a3b8';
+  ctx.beginPath();
+  ctx.ellipse(10, rootY - 10, 11, 9, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Horn
+  ctx.fillStyle = '#f5f5f4';
+  ctx.beginPath();
+  ctx.moveTo(16, rootY - 14);
+  ctx.lineTo(26, rootY - 24);
+  ctx.lineTo(20, rootY - 10);
+  ctx.closePath();
+  ctx.fill();
+  // Ear + eye + nostril
+  ctx.fillStyle = '#64748b';
+  ctx.beginPath();
+  ctx.ellipse(4, rootY - 20, 3, 5, -0.4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#1c1917';
+  ctx.beginPath();
+  ctx.arc(12, rootY - 13, 2, 0, Math.PI * 2);
+  ctx.arc(19, rootY - 6, 1.2, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// 繪製長腿樹蛙 蹦蹦 (Hopp) — original, super spring jump
+function drawHopp(
+  ctx: CanvasRenderingContext2D,
+  bounceY: number,
+  legCycle: number,
+  _p: PlayerState
+) {
+  const rootY = -34 + bounceY;
+  // Long springy legs
+  ctx.strokeStyle = '#15803d';
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(-6, rootY + 14);
+  ctx.lineTo(-12 + legCycle, rootY + 24);
+  ctx.lineTo(-6 + legCycle, -2);
+  ctx.moveTo(6, rootY + 14);
+  ctx.lineTo(12 - legCycle, rootY + 24);
+  ctx.lineTo(6 - legCycle, -2);
   ctx.stroke();
-
-  ctx.fillStyle = '#18181b';
-  ctx.fillRect(-12, rootY - 8, 5, 20);
-  ctx.fillRect(7, rootY - 8, 5, 20);
-
-  // 高飛長脖子與狗頭
-  ctx.fillStyle = '#18181b';
+  ctx.fillStyle = '#facc15';
   ctx.beginPath();
-  ctx.arc(0, rootY - 26, 14, 0, Math.PI * 2);
+  ctx.ellipse(-6 + legCycle, -2, 7, 3, 0, 0, Math.PI * 2);
+  ctx.ellipse(6 - legCycle, -2, 7, 3, 0, 0, Math.PI * 2);
   ctx.fill();
-
-  // 招牌棕黑大長耳 (隨著跑動與下墜劇烈搖晃)
-  const earSwing = Math.sin(p.animFrame * 0.4) * 8;
-  ctx.fillStyle = '#18181b';
+  // Body
+  ctx.fillStyle = '#22c55e';
   ctx.beginPath();
-  ctx.ellipse(-14, rootY - 20 + earSwing * 0.3, 4, 15, 0.2, 0, Math.PI * 2);
+  ctx.ellipse(0, rootY + 6, 12, 13, 0, 0, Math.PI * 2);
   ctx.fill();
-
-  // 前凸大嘴與大黑鼻子
-  ctx.fillStyle = '#fef3c7';
+  ctx.fillStyle = '#bbf7d0';
   ctx.beginPath();
-  ctx.ellipse(7, rootY - 22, 10, 8, 0, 0, Math.PI * 2);
+  ctx.ellipse(3, rootY + 9, 7, 8, 0, 0, Math.PI * 2);
   ctx.fill();
-  ctx.stroke();
-
-  ctx.fillStyle = '#18181b';
+  // Head with bulging eyes
+  ctx.fillStyle = '#22c55e';
   ctx.beginPath();
-  ctx.ellipse(14, rootY - 26, 4, 4, 0, 0, Math.PI * 2);
+  ctx.ellipse(2, rootY - 10, 13, 9, 0, 0, Math.PI * 2);
   ctx.fill();
-
-  // 招牌綠色高帽 (帶黑絲帶)
-  ctx.fillStyle = '#16a34a';
-  ctx.strokeStyle = '#18181b';
-  ctx.lineWidth = 2.5;
   ctx.beginPath();
-  ctx.roundRect(-5, rootY - 48, 12, 14, 3);
+  ctx.arc(-4, rootY - 18, 6, 0, Math.PI * 2);
+  ctx.arc(9, rootY - 18, 6, 0, Math.PI * 2);
   ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = '#18181b';
-  ctx.fillRect(-6, rootY - 37, 14, 3);
-
-  // 呆萌雙眼
   ctx.fillStyle = '#ffffff';
   ctx.beginPath();
-  ctx.arc(0, rootY - 28, 4, 0, Math.PI * 2);
+  ctx.arc(-4, rootY - 18, 4, 0, Math.PI * 2);
+  ctx.arc(9, rootY - 18, 4, 0, Math.PI * 2);
   ctx.fill();
-  ctx.fillStyle = '#18181b';
+  ctx.fillStyle = '#1c1917';
   ctx.beginPath();
-  ctx.arc(1, rootY - 28, 2, 0, Math.PI * 2);
+  ctx.arc(-3, rootY - 18, 2, 0, Math.PI * 2);
+  ctx.arc(10, rootY - 18, 2, 0, Math.PI * 2);
+  ctx.fill();
+  // Smile + orange cap
+  ctx.strokeStyle = '#14532d';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(4, rootY - 8, 6, 0.2, Math.PI - 0.6);
+  ctx.stroke();
+  ctx.fillStyle = '#ea580c';
+  ctx.beginPath();
+  ctx.ellipse(2, rootY - 23, 9, 4, 0, Math.PI, 0);
   ctx.fill();
 }

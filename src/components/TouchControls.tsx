@@ -65,7 +65,7 @@ export const TouchControls: React.FC<TouchControlsProps> = ({
           <Heart className="w-5 h-5 fill-current" />
         </button>
 
-        {/* 技能按鈕 (唐老鴨羽毛衝刺等) */}
+        {/* 技能按鈕 (洛洛犀角衝刺等) */}
         <button
           type="button"
           onClick={onPressSkill}
