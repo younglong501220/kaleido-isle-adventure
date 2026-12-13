@@ -6,8 +6,8 @@
 type Listener = (paused: boolean) => void;
 
 interface MountOptions {
-  /** 暫停鈕放在哪個元素的右上角；不給就固定在整個畫面右上角 */
-  container?: HTMLElement | null;
+  /** 暫停鈕放在哪個元素的右上角（可給函式，遊戲重建畫面時也找得到）；不給就固定在整個畫面右上角 */
+  container?: HTMLElement | null | (() => HTMLElement | null | undefined);
   /** 只在這個條件成立時才能暫停／顯示暫停鈕（例如遊戲進行中）；預設一律可以 */
   canPause?: () => boolean;
   /** 暫停鈕離角落的距離（px） */
@@ -176,7 +176,7 @@ class GamePause {
     btn.classList.toggle('gp-hidden', this.paused || !can);
     const top = this.opts.top ?? 10;
     const side = this.opts.right ?? 10;
-    const c = this.opts.container;
+    const c = typeof this.opts.container === 'function' ? this.opts.container() : this.opts.container;
     if (c && c.isConnected) {
       const r = c.getBoundingClientRect();
       btn.style.top = `${Math.max(4, r.top + top)}px`;
