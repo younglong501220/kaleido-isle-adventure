@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { gamePause } from './pauseControl';
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { CharacterId, Checkpoint, GameStats, Glim, Mushroom, Particle, Platform, PlayerState, SecretArea, Tome } from './types';
 import {
@@ -48,6 +49,19 @@ export default function App() {
   const [isMusicPlaying, setIsMusicPlaying] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(false);
   const [isVictoryOpen, setIsVictoryOpen] = useState(false);
+  // 說明或過關視窗打開時不能暫停
+  const pauseBlockedRef = useRef(false);
+  pauseBlockedRef.current = isGuideOpen || isVictoryOpen;
+  useEffect(
+    () =>
+      gamePause.mount({
+        container: document.querySelector('main'),
+        top: 12,
+        right: 12,
+        canPause: () => !pauseBlockedRef.current,
+      }),
+    [],
+  );
 
   // 統計數據
   const [stats, setStats] = useState<GameStats>({
@@ -334,6 +348,7 @@ export default function App() {
   // 計時器每秒累計時間與統計
   useEffect(() => {
     const timer = setInterval(() => {
+      if (gamePause.isPaused()) return; // 暫停時不計時
       setStats(prev => {
         const nextTime = { ...prev.characterPlayTime };
         nextTime[playerRef.current.charId] = (nextTime[playerRef.current.charId] || 0) + 1;
@@ -371,6 +386,12 @@ export default function App() {
     const loop = (currentTime: number) => {
       const dt = Math.min((currentTime - lastTime) / 1000, 0.1);
       lastTime = currentTime;
+
+      // 暫停中不更新也不重畫，畫面停在暫停前那一格
+      if (gamePause.isPaused()) {
+        animId = requestAnimationFrame(loop);
+        return;
+      }
 
       const p = playerRef.current;
       const charConfig = CHARACTERS[p.charId];
