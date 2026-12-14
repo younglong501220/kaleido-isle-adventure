@@ -1,6 +1,0 @@
-{
-  "name": "萬華島奇遇記 (Kaleido Isle Adventure)",
-  "description": "經典手繪卡通風格橫向捲軸冒險遊戲！自由切換小楓、露娜、洛洛、蹦蹦，施展專屬二段跳、葉傘滑翔、犀角衝刺與超級高跳，探索萬華島並收集失落的三本魔法書！",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
